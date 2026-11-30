@@ -8,190 +8,261 @@
     <meta name="description" content="Learn about Adhams Ispat. We have years of experience supplying high-quality TMT steel and cement across Bangalore and Karnataka.">
     <meta name="keywords" content="About Adhams Ispat, TMT steel supplier Bangalore, Cement dealer Karnataka, construction materials India, wholesale steel brands">
     <link rel="canonical" href="https://adhams-ispat.infyzen.in/about/">
-    
-    <!-- Open Graph Tags -->
+
     <meta property="og:title" content="About Adhams Ispat | Leading Construction Materials Supplier">
     <meta property="og:description" content="Learn about Adhams Ispat. Supplying high-quality TMT steel and cement across Bangalore and Karnataka.">
     <meta property="og:url" content="https://adhams-ispat.infyzen.in/about/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://adhams-ispat.infyzen.in/images/logo.png">
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../index.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script>
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
     </script>
 </head>
 <body>
-    <!-- Top Bar -->
-    <div class="top-bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="topbar">
         <div class="container">
-            <div class="contact-info">
-                <i class="fa-solid fa-phone"></i> +91 96863 09211 &nbsp;&nbsp;|&nbsp;&nbsp;
-                <i class="fa-solid fa-envelope"></i> adhamsispat@gmail.com
+            <div class="topbar-info">
+                <a href="tel:+919686309211"><i class="fa-solid fa-phone"></i> +91 96863 09211</a>
+                <a href="mailto:adhamsispat@gmail.com"><i class="fa-solid fa-envelope"></i> adhamsispat@gmail.com</a>
+                <span><i class="fa-solid fa-location-dot"></i> Bengaluru, Karnataka</span>
             </div>
-            <div class="top-bar-links">
-                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/adhamsispat?igsh=MW00N3dtaGFlNjd5Mw%3D%3D&utm_source=qr" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <div class="topbar-social">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/adhamsispat?igsh=MW00N3dtaGFlNjd5Mw%3D%3D&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
             </div>
         </div>
     </div>
 
-    <!-- Header -->
-    <header>
-        <div class="container navbar">
-            <a href="../" class="logo-container">
-                <img src="../images/logo.png" alt="Adhams Ispat Logo">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../" class="brand" aria-label="Adhams Ispat home">
+                <span class="brand-mark"><img src="../images/mark.png" alt="" width="360" height="273"></span>
+                <span class="brand-name"><b>Adhams Ispat</b><span>TMT Steel &middot; Cement</span></span>
             </a>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-                        <div style="display: flex; align-items: center;">
-                <nav>
-                    <ul class="nav-links" id="navLinks">
+            <nav class="main-nav" aria-label="Primary">
+                <ul>
                     <li><a href="../">Home</a></li>
-                    <li><a href="../about/" class="active">About Us</a></li>
-                    <li><a href="../products/">Products & Brands</a></li>
-                    <li><a href="../contact/">Contact Us</a></li>
-                                    </ul>
-                </nav>
-                <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
+                    <li><a href="../about/" class="is-active" aria-current="page">About</a></li>
+                    <li><a href="../products/">Products &amp; Brands</a></li>
+                    <li><a href="../contact/">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a class="btn btn-ghost btn-sm header-phone" href="tel:+919686309211"><i class="fa-solid fa-phone"></i> Call</a>
+                <a class="btn btn-primary btn-sm" href="../contact/">Get a quote <i class="fa-solid fa-arrow-right"></i></a>
+                <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+                <button class="icon-btn menu-btn" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><i class="fa-solid fa-bars"></i></button>
             </div>
         </div>
     </header>
 
-    <!-- Page Header -->
-    <section class="section-padding bg-dark text-center" data-aos="fade-up" style="padding: 4rem 0;">
-        <div class="container">
-            <h1 style="font-size: 3rem; margin-bottom: 1rem;">About Adhams Ispat</h1>
-            <p style="color: var(--accent-color); font-size: 1.25rem;">Strengthening Your Progress</p>
+    <div class="mobile-nav" id="mobileNav" data-mobile-nav>
+        <div class="mobile-nav-head">
+            <a href="../" class="brand" aria-label="Adhams Ispat home">
+                <span class="brand-mark"><img src="../images/mark.png" alt="" width="360" height="273"></span>
+                <span class="brand-name"><b>Adhams Ispat</b><span>TMT Steel &middot; Cement</span></span>
+            </a>
+            <button class="icon-btn" data-menu-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
         </div>
-    </section>
+        <nav class="mobile-nav-links" aria-label="Mobile">
+            <a href="../">Home <span>01</span></a>
+            <a href="../about/" class="is-active">About <span>02</span></a>
+            <a href="../products/">Products &amp; Brands <span>03</span></a>
+            <a href="../contact/">Contact <span>04</span></a>
+        </nav>
+        <div class="mobile-nav-foot">
+            <a class="btn btn-primary" href="../contact/">Get a quote <i class="fa-solid fa-arrow-right"></i></a>
+            <div class="mobile-contact">
+                <a href="tel:+919686309211"><i class="fa-solid fa-phone"></i> +91 96863 09211</a>
+                <a href="mailto:adhamsispat@gmail.com"><i class="fa-solid fa-envelope"></i> adhamsispat@gmail.com</a>
+                <a href="https://maps.google.com/?q=Hennur+Arkavathy+Layout+Bengaluru" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i> Hennur Arkavathy Layout, Bengaluru</a>
+            </div>
+        </div>
+    </div>
 
-    <!-- About Content -->
-    <section class="section-padding bg-white" data-aos="fade-up">
-        <div class="container" style="display: flex; gap: 4rem; flex-wrap: wrap; align-items: flex-start;">
-            <div style="flex: 1; min-width: 300px;">
-                <h2 class="section-title">A Legacy of Trust and Quality</h2>
-                <p style="margin-top: 2rem; margin-bottom: 1rem; color: var(--text-main); font-size: 1.1rem;">
-                    Adhams Ispat is a leading supplier of top-quality TMT bars and cement, committed to supporting the infrastructure and construction needs of our clients. With a profound understanding of the construction material industry, we ensure that every product we deliver meets the highest standards of strength, durability, and reliability.
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow animate-in">About Adhams Ispat</span>
+                <h1 class="display">A legacy of trust,<br>forged in <em>steel</em>.</h1>
+                <p class="lead">
+                    We supply the material that holds buildings together &mdash; and the
+                    reliability that holds projects on schedule.
                 </p>
-                <p style="margin-bottom: 2rem; color: var(--text-light);">
-                    Our journey is built on a foundation of trust and a relentless focus on customer satisfaction. We partner with the industry's most reputable brands to bring you materials that form the core of safe and resilient structures. Whether it's a small residential project or a massive commercial development, Adhams Ispat is equipped to fulfill your requirements promptly and efficiently.
-                </p>
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <a href="../">Home</a>
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    <span aria-current="page">About</span>
+                </nav>
+            </div>
+        </section>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem;">
-                    <div style="background: var(--bg-color); padding: 2rem; border-radius: var(--radius-md); border-left: 4px solid var(--secondary-color);">
-                        <i class="fa-solid fa-truck-fast" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
-                        <h3 style="margin-bottom: 0.5rem;">Reliable Supply</h3>
-                        <p style="color: var(--text-light); font-size: 0.9rem;">Ensuring timely delivery directly to your construction sites without delays.</p>
+        <section class="section">
+            <div class="container">
+                <div class="split split--top">
+                    <div class="split-copy" data-reveal>
+                        <span class="eyebrow">Our story</span>
+                        <h2 class="section-title">Built to supply what holds everything up.</h2>
+                        <p>
+                            Adhams Ispat is a leading supplier of top-quality TMT bars and cement,
+                            committed to supporting the infrastructure and construction needs of
+                            our clients. With a deep understanding of the construction material
+                            industry, we make sure every product we deliver meets the highest
+                            standards of strength, durability and reliability.
+                        </p>
+                        <p>
+                            Our journey is built on a foundation of trust and a relentless focus on
+                            customer satisfaction. We partner with the industry's most reputable
+                            brands to bring you materials that form the core of safe, resilient
+                            structures &mdash; for residential, commercial and infrastructure projects
+                            alike.
+                        </p>
+                        <ul class="check-list">
+                            <li><span class="tick"><i class="fa-solid fa-check"></i></span><span>Genuine, mill-certified material from trusted brands.</span></li>
+                            <li><span class="tick"><i class="fa-solid fa-check"></i></span><span>Support for bulk, project and repeat supply requirements.</span></li>
+                            <li><span class="tick"><i class="fa-solid fa-check"></i></span><span>Local expertise across Bengaluru and Karnataka.</span></li>
+                        </ul>
+                        <a href="../products/" class="text-link">See the range we supply <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
-                    <div style="background: var(--bg-color); padding: 2rem; border-radius: var(--radius-md); border-left: 4px solid var(--secondary-color);">
-                        <i class="fa-solid fa-handshake" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
-                        <h3 style="margin-bottom: 0.5rem;">Customer Focus</h3>
-                        <p style="color: var(--text-light); font-size: 0.9rem;">We prioritize your needs, offering expert advice and unparalleled support.</p>
+
+                    <div class="split-media" data-reveal style="--d:.08s">
+                        <img src="../images/site.jpg" alt="Construction workers fixing steel reinforcement on a building site" width="1400" height="1120" loading="lazy">
+                        <span class="media-tag"><i class="fa-solid fa-award"></i> Quality without compromise</span>
+                    </div>
+                </div>
+
+                <div class="about-list" data-reveal style="margin-top: clamp(2.5rem, 5vw, 4rem);">
+                    <div class="row"><span class="k">Specialisation</span><span class="v">TMT steel bars and cement for structural construction</span></div>
+                    <div class="row"><span class="k">Coverage</span><span class="v">Bengaluru and project sites across Karnataka</span></div>
+                    <div class="row"><span class="k">Brands</span><span class="v">21 trusted partner brands across steel and cement</span></div>
+                    <div class="row"><span class="k">Service</span><span class="v">One point of contact from quotation through site delivery</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--alt">
+            <div class="container">
+                <div class="section-head">
+                    <div data-reveal>
+                        <span class="eyebrow">What we stand for</span>
+                        <h2 class="section-title">Three things we don't<br>compromise on.</h2>
+                    </div>
+                </div>
+                <div class="value-grid">
+                    <article class="value-card" data-reveal>
+                        <span class="ico"><i class="fa-solid fa-shield-halved"></i></span>
+                        <h3>Quality, verified</h3>
+                        <p>Every brand we carry is genuine and mill-certified. What you order is what arrives &mdash; nothing substituted.</p>
+                    </article>
+                    <article class="value-card" data-reveal style="--d:.06s">
+                        <span class="ico"><i class="fa-solid fa-truck-fast"></i></span>
+                        <h3>Reliability, delivered</h3>
+                        <p>We coordinate stock and dispatch around your schedule, so the site is never waiting on the material.</p>
+                    </article>
+                    <article class="value-card" data-reveal style="--d:.12s">
+                        <span class="ico"><i class="fa-solid fa-handshake"></i></span>
+                        <h3>Service, personal</h3>
+                        <p>Direct answers, clear pricing and one dedicated point of contact from the first quote to final delivery.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="quote-band" data-reveal>
+                    <blockquote>
+                        We don't just move material. We protect the schedule, the budget
+                        and the standard of your build.
+                    </blockquote>
+                    <div class="quote-by">
+                        <span></span>
+                        <div><b>The Adhams Ispat team</b><br>Bengaluru, Karnataka</div>
                     </div>
                 </div>
             </div>
-            <div style="flex: 1; min-width: 300px;">
-                <img src="https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?q=80&w=2072&auto=format&fit=crop" alt="Construction Materials" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); width: 100%;">
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer>
+        <section class="section section--flush">
+            <div class="container">
+                <div class="cta" data-reveal>
+                    <div class="cta-inner">
+                        <span class="eyebrow">Work with us</span>
+                        <h2>Ready to source the <em>right</em> material?</h2>
+                        <p>Tell us about your project and we'll put together a verified quote on genuine TMT bars and cement.</p>
+                        <div class="cta-actions">
+                            <a href="../contact/" class="btn btn-primary">Start a conversation <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="https://wa.me/919686309211" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-col">
-                    <img src="../images/logo.png" alt="Adhams Ispat Logo" style="height: 50px; margin-bottom: 1rem; filter: brightness(0) invert(1);">
-                    <p>Strengthening Your Progress.</p>
-                    <p>Trusted supplier of premium TMT bars and cement for all your construction needs.</p>
+                <div class="footer-brand">
+                    <img src="../images/logo.png" alt="Adhams Ispat" width="1600" height="1600">
+                    <p class="footer-tag">Strengthening your progress.</p>
+                    <p>Trusted supplier of premium TMT bars and cement for construction across Bengaluru and Karnataka.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/adhamsispat?igsh=MW00N3dtaGFlNjd5Mw%3D%3D&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/919686309211" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
                 </div>
                 <div class="footer-col">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
                         <li><a href="../">Home</a></li>
-                        <li><a href="../about/">About Us</a></li>
-                        <li><a href="../products/">Products & Brands</a></li>
-                        <li><a href="../contact/">Contact Us</a></li>
+                        <li><a href="../about/">About us</a></li>
+                        <li><a href="../products/">Products &amp; brands</a></li>
+                        <li><a href="../contact/">Contact</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h3>Contact Info</h3>
-                    <ul class="footer-links">
-                        <li><i class="fa-solid fa-location-dot" style="margin-right: 10px; color: var(--secondary-color);"></i> Kempegowda Road, Hennur Arkavathy Layout Bengaluru -560043</li>
-                        <li><i class="fa-solid fa-phone" style="margin-right: 10px; color: var(--secondary-color);"></i> +91 96863 09211</li>
-                        <li><i class="fa-solid fa-envelope" style="margin-right: 10px; color: var(--secondary-color);"></i> adhamsispat@gmail.com</li>
+                    <h4>Supply</h4>
+                    <ul>
+                        <li><a href="../products/">TMT steel bars</a></li>
+                        <li><a href="../products/">Cement &amp; binders</a></li>
+                        <li><a href="../products/">Partner brands</a></li>
+                        <li><a href="../contact/">Bulk orders</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Visit</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fa-solid fa-location-dot"></i><span>Kempegowda Road, Hennur Arkavathy Layout, Bengaluru &ndash; 560043</span></li>
+                        <li><i class="fa-solid fa-phone"></i><a href="tel:+919686309211">+91 96863 09211</a></li>
+                        <li><i class="fa-solid fa-envelope"></i><a href="mailto:adhamsispat@gmail.com">adhamsispat@gmail.com</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                &copy; <span id="year"></span> Adhams Ispat. All Rights Reserved.
+                <span>&copy; <span data-year></span> Adhams Ispat. All rights reserved.</span>
+                <span>Built for builders <span class="dot">&middot;</span> Bengaluru, Karnataka</span>
             </div>
         </div>
+        <div class="footer-word" aria-hidden="true">ADHAMS ISPAT</div>
     </footer>
 
-    <!-- Floating Action Buttons -->
     <div class="floating-actions">
-        <a href="https://wa.me/919686309211" target="_blank" class="float-btn float-wa" aria-label="WhatsApp Us">
-            <i class="fa-brands fa-whatsapp"></i>
-        </a>
-        <a href="tel:+919686309211" class="float-btn float-call" aria-label="Call Us">
-            <i class="fa-solid fa-phone"></i>
-        </a>
+        <a href="https://wa.me/919686309211" target="_blank" rel="noopener" class="float-btn float-wa" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="tel:+919686309211" class="float-btn float-call" aria-label="Call Adhams Ispat"><i class="fa-solid fa-phone"></i></a>
     </div>
 
-    <!-- Scripts -->
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('show');
-            const icon = mobileMenuBtn.querySelector('i');
-            if(navLinks.classList.contains('show')) {
-                icon.classList.remove('fa-bars'); icon.classList.add('fa-xmark');
-            } else {
-                icon.classList.remove('fa-xmark'); icon.classList.add('fa-bars');
-            }
-        });
-    </script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>AOS.init({duration: 800, once: true, offset: 100});        // Theme Toggle Logic
-        const themeToggleBtn = document.getElementById('themeToggle');
-        const themeIcon = themeToggleBtn.querySelector('i');
-
-        function updateThemeIcon() {
-            if (document.documentElement.getAttribute('data-theme') === 'light') {
-                themeIcon.classList.remove('fa-sun');
-                themeIcon.classList.add('fa-moon');
-            } else {
-                themeIcon.classList.remove('fa-moon');
-                themeIcon.classList.add('fa-sun');
-            }
-        }
-
-        themeToggleBtn.addEventListener('click', () => {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon();
-        });
-        updateThemeIcon();
-    </script>
+    <script src="../script.js" defer></script>
 </body>
 </html>
-
-
-
-
