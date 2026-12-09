@@ -123,6 +123,29 @@
     });
   }
 
+  /* ---------------- Footer wordmark reveal ---------------- */
+  var footerWords = document.querySelectorAll(".footer-word");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var footerIO = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            footerIO.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    footerWords.forEach(function (el) {
+      footerIO.observe(el);
+    });
+  } else {
+    footerWords.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
+
   /* ---------------- Brand marquee ---------------- */
   document.querySelectorAll("[data-brand-marquee]").forEach(function (el) {
     var count = parseInt(el.getAttribute("data-brand-marquee"), 10) || 21;
@@ -161,6 +184,7 @@
     for (var i = 1; i <= count; i++) {
       var tile = document.createElement("div");
       tile.className = "logo-tile";
+      tile.style.setProperty("--d", Math.min(i, 14) * 0.035 + "s");
       var img = document.createElement("img");
       img.src = base + "/brand" + i + ".jpeg";
       img.alt = "Partner TMT steel and cement brand " + i;
@@ -178,6 +202,7 @@
     for (var i = 1; i <= count; i++) {
       var tile = document.createElement("article");
       tile.className = "product-tile";
+      tile.style.setProperty("--d", Math.min(i, 14) * 0.035 + "s");
 
       var ph = document.createElement("div");
       ph.className = "ph";
@@ -249,4 +274,134 @@
       }
     });
   }
+
+  /* ---------------- Motion & polish ---------------- */
+  var motionOK =
+    !window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+
+  if (motionOK) {
+    function scrollRatio() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    }
+
+    function syncScrollChrome() {
+      var p = scrollRatio();
+      document.documentElement.style.setProperty("--scroll-p", p.toFixed(4));
+      document.documentElement.style.setProperty(
+        "--scroll-deg",
+        Math.round(p * 360) + "deg"
+      );
+    }
+
+    var progress = document.createElement("div");
+    progress.className = "scroll-progress";
+    progress.setAttribute("aria-hidden", "true");
+    progress.appendChild(document.createElement("span"));
+    document.body.appendChild(progress);
+
+    var toTop = document.createElement("button");
+    toTop.className = "to-top";
+    toTop.type = "button";
+    toTop.setAttribute("aria-label", "Back to top");
+    toTop.innerHTML = '<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>';
+    document.body.appendChild(toTop);
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function onPolishScroll() {
+      syncScrollChrome();
+      toTop.classList.toggle("is-visible", window.scrollY > 600);
+    }
+    window.addEventListener("scroll", onPolishScroll, { passive: true });
+    window.addEventListener("resize", onPolishScroll, { passive: true });
+    onPolishScroll();
+
+    /* Count up the stat figures when they enter view */
+    function numberNode(el) {
+      var found = null;
+      Array.prototype.forEach.call(el.childNodes, function (node) {
+        if (node.nodeType === 3 && /\d/.test(node.nodeValue)) found = node;
+      });
+      return found;
+    }
+
+    var stats = document.querySelectorAll(".stats .num");
+    if ("IntersectionObserver" in window && stats.length) {
+      stats.forEach(function (el) {
+        var node = numberNode(el);
+        if (!node) return;
+        var value = parseInt(node.nodeValue.replace(/\D/g, ""), 10);
+        if (isNaN(value)) return;
+        el.setAttribute("data-count", String(value));
+        node.nodeValue = "0";
+      });
+
+      var statObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            statObserver.unobserve(entry.target);
+            var node = numberNode(entry.target);
+            if (!node) return;
+            var target = parseInt(entry.target.getAttribute("data-count"), 10);
+            if (isNaN(target)) return;
+            var start = performance.now();
+            var duration = 1200;
+
+            function tick(now) {
+              var t = Math.min(1, (now - start) / duration);
+              var eased = 1 - Math.pow(1 - t, 3);
+              node.nodeValue = String(Math.round(target * eased));
+              if (t < 1) requestAnimationFrame(tick);
+              else node.nodeValue = String(target);
+            }
+            requestAnimationFrame(tick);
+          });
+        },
+        { threshold: 0.6 }
+      );
+      stats.forEach(function (el) {
+        statObserver.observe(el);
+      });
+    }
+
+    if (canHover) {
+      document.querySelectorAll(".btn-primary").forEach(function (btn) {
+        btn.addEventListener("pointermove", function (e) {
+          var r = btn.getBoundingClientRect();
+          btn.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+          btn.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+        });
+      });
+
+      document.querySelectorAll(".supply-card, .value-card").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.setProperty("--rx", (-y * 7).toFixed(2) + "deg");
+          card.style.setProperty("--ry", (x * 7).toFixed(2) + "deg");
+          card.style.setProperty("--mx", ((x + 0.5) * 100).toFixed(1) + "%");
+          card.style.setProperty("--my", ((y + 0.5) * 100).toFixed(1) + "%");
+        });
+        card.addEventListener("pointerleave", function () {
+          card.style.removeProperty("--rx");
+          card.style.removeProperty("--ry");
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll(".cta").forEach(function (cta) {
+    if (cta.querySelector(".cta-orb")) return;
+    ["a", "b"].forEach(function (side) {
+      var orb = document.createElement("span");
+      orb.className = "cta-orb cta-orb--" + side;
+      orb.setAttribute("aria-hidden", "true");
+      cta.appendChild(orb);
+    });
+  });
 })();
