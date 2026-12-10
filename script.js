@@ -15,9 +15,9 @@
     }
   }
 
-  var root = document.documentElement;
-
   /* ---------------- Theme ---------------- */
+  /* Dark mode removed — light theme only. Previously:
+  var root = document.documentElement;
   var savedTheme = localStorage.getItem("theme") || "dark";
   root.setAttribute("data-theme", savedTheme);
 
@@ -47,6 +47,7 @@
     });
   });
   syncTheme();
+  */
 
   /* ---------------- Year ---------------- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
